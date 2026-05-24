@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🍓 Клубничка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #FF2D55;
+  --red-dark: #C2002E;
+  --red-light: #FF6B81;
+  --red-glow: rgba(255,45,85,0.18);
+  --red-soft: #FFF0F3;
+  --bg: #0F0F14;
+  --bg2: #17171F;
+  --bg3: #1E1E28;
+  --surface: #22222E;
+  --surface2: #2A2A38;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #F0EFF5;
+  --text2: #9A99AA;
+  --text3: #5E5D70;
+  --white: #FFFFFF;
+  --green: #30D158;
+  --green-soft: rgba(48,209,88,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --radius-full: 100px;
+  --tab-h: 68px;
+  --top-h: 60px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-red: 0 4px 24px rgba(255,45,85,0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  overscroll-behavior: none;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 0; }
+
+/* ===== LOGIN ===== */
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+#loginScreen::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,45,85,0.15) 0%, transparent 70%);
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#loginScreen::after {
+  content: '';
+  position: absolute;
+  bottom: -120px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,45,85,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+.logo-berry {
+  font-size: 72px;
+  display: block;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 32px rgba(255,45,85,0.5));
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+}
+.logo-name span { color: var(--red); }
+.logo-tagline {
+  font-size: 13px;
+  color: var(--text3);
+  font-weight: 500;
+  margin-top: 4px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.login-card {
+  width: 100%; max-width: 400px;
+  position: relative; z-index: 1;
+}
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+.form-input {
+  width: 100%;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+.form-input:focus {
+  border-color: var(--red);
+  background: var(--surface2);
+  box-shadow: 0 0 0 3px var(--red-glow);
+}
+.form-input::placeholder { color: var(--text3); }
+
+.remember-row {
+  margin: 4px 0 20px;
+}
+.remember-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text2);
+  cursor: pointer;
+  user-select: none;
+}
+.remember-check input {
+  width: 18px; height: 18px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 15px 24px;
+  border: none; border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  text-decoration: none; white-space: nowrap;
+  -webkit-appearance: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+.btn-primary {
+  background: var(--red); color: white; width: 100%;
+  font-size: 16px; padding: 17px;
+  box-shadow: var(--shadow-red);
+  border-radius: var(--radius-sm);
+}
+.btn-primary:hover { background: #e0234a; }
+
+.btn-secondary {
+  background: var(--surface2); color: var(--text2);
+  border: 1px solid var(--border2);
+}
+.btn-secondary:hover { background: var(--surface); color: var(--text); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--red);
+  border: 1.5px solid rgba(255,45,85,0.4);
+}
+.btn-ghost:hover { background: var(--red-glow); }
+
+.btn-danger { background: rgba(255,45,85,0.15); color: var(--red); border: 1px solid rgba(255,45,85,0.3); }
+.btn-danger:hover { background: rgba(255,45,85,0.25); }
+
+.btn-sm { padding: 9px 16px; font-size: 13px; border-radius: 8px; }
+.btn-icon { padding: 9px; width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+
+.error-msg {
+  background: rgba(255,45,85,0.12);
+  color: #FF6B81;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 600;
+  border-left: 3px solid var(--red);
+  margin-bottom: 16px;
+  display: none;
+}
+
+/* ===== APP ===== */
+#app { display: none; min-height: 100vh; flex-direction: column; }
+#app.active { display: flex; }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  height: var(--top-h);
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  position: sticky; top: 0; z-index: 100;
+  flex-shrink: 0;
+}
+.topbar-brand {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 18px;
+  color: var(--white);
+}
+.topbar-brand .berry { font-size: 22px; }
+.topbar-brand span { color: var(--red); }
+
+.topbar-right {
+  display: flex; align-items: center; gap: 8px;
+}
+.user-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-full);
+}
+.user-av {
+  width: 30px; height: 30px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: white;
+  flex-shrink: 0;
+}
+.user-info { line-height: 1.2; }
+.user-name-top { font-size: 13px; font-weight: 700; color: var(--text); }
+.user-role-top { font-size: 10px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.logout-btn {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.logout-btn:hover { color: var(--red); border-color: rgba(255,45,85,0.3); }
+
+/* ===== CONTENT AREA ===== */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px calc(var(--tab-h) + 16px);
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== BOTTOM TABS ===== */
+.bottom-tabs {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--tab-h);
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tab-item {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text3);
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  border: none; background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.tab-item:active { transform: scale(0.92); }
+.tab-item.active { color: var(--red); }
+.tab-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 2px;
+  background: var(--red);
+  border-radius: 0 0 4px 4px;
+}
+.tab-icon {
+  font-size: 22px;
+  display: block;
+}
+
+/* ===== PANELS ===== */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+}
+.page-sub { font-size: 13px; color: var(--text3); margin-top: 3px; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+/* ===== STAT GRID ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.stat-card.red-card {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  border-color: transparent;
+  box-shadow: var(--shadow-red);
+}
+.stat-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px;
+  margin-bottom: 8px; line-height: 1.3;
+}
+.red-card .stat-label { color: rgba(255,255,255,0.65); }
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px; font-weight: 800; color: var(--white);
+  line-height: 1;
+}
+.stat-unit { font-size: 12px; font-weight: 500; color: var(--text3); margin-top: 3px; }
+.red-card .stat-unit { color: rgba(255,255,255,0.65); }
+.red-card .stat-value { color: white; }
+
+/* ===== TABLE ===== */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px; }
+table { width: 100%; border-collapse: collapse; min-width: 360px; }
+th {
+  text-align: left; padding: 10px 12px;
+  font-size: 10px; font-weight: 800; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--text2);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:active td { background: var(--surface2); }
+
+/* ===== BADGE ===== */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: var(--radius-full);
+  font-size: 11px; font-weight: 700;
+}
+.badge-red { background: rgba(255,45,85,0.15); color: var(--red); }
+.badge-gray { background: var(--surface2); color: var(--text2); }
+.badge-green { background: var(--green-soft); color: var(--green); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7); z-index: 1000;
+  align-items: flex-end; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 24px;
+  width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-handle {
+  width: 40px; height: 4px;
+  background: var(--border2);
+  border-radius: 4px;
+  margin: 0 auto 20px;
+}
+.modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800;
+  color: var(--white); margin-bottom: 20px;
+}
+.modal-footer {
+  display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px;
+}
+
+/* ===== PRODUCT CARDS ===== */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.product-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 2px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.product-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent, var(--red-glow));
+  opacity: 0; transition: opacity 0.2s;
+}
+.product-card:active { transform: scale(0.97); }
+.product-card.selected {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red), var(--shadow-red);
+}
+.product-card.selected::after { opacity: 1; }
+.product-name { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 4px; line-height: 1.2; }
+.product-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px; font-weight: 800; color: var(--red);
+  margin-bottom: 2px;
+}
+.product-price-unit { font-size: 12px; font-weight: 400; color: var(--text3); }
+.product-stock { font-size: 11px; color: var(--text3); margin-top: 6px; }
+.product-type-badge {
+  display: inline-block; margin-top: 6px;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--surface2); color: var(--text3);
+}
+
+/* ===== SALE FORM ===== */
+.sale-form-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.sale-form-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.sfh-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 17px; color: var(--white);
+}
+.sfh-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.sale-form-body { padding: 16px; }
+
+/* ===== INFO ROWS ===== */
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-key { color: var(--text3); font-size: 13px; }
+.info-val { font-weight: 700; color: var(--text); }
+
+/* ===== QTY CONTROL ===== */
+.qty-control {
+  display: flex; align-items: center; gap: 10px;
+}
+.qty-btn {
+  width: 42px; height: 42px;
+  border: 1.5px solid var(--border2);
+  border-radius: 12px; background: var(--surface2);
+  cursor: pointer;
+  font-size: 20px; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.qty-btn:active { background: var(--red); border-color: var(--red); color: white; transform: scale(0.93); }
+.qty-input {
+  flex: 1; text-align: center;
+  padding: 11px 8px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border2);
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800;
+  color: var(--text); outline: none;
+  min-width: 0;
+}
+.qty-input:focus { border-color: var(--red); }
+.qty-unit { font-size: 14px; color: var(--text3); font-weight: 600; white-space: nowrap; }
+
+.total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800; color: var(--red);
+}
+
+/* ===== SEARCH ===== */
+.search-wrap { position: relative; margin-bottom: 14px; }
+.search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 13px 16px 13px 42px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; color: var(--text); outline: none;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+.search-input:focus { border-color: var(--red); background: var(--surface2); }
+.search-input::placeholder { color: var(--text3); }
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center; padding: 48px 20px;
+  color: var(--text3);
+}
+.empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+.empty-text { font-size: 15px; font-weight: 600; }
+
+/* ===== RECEIPT ===== */
+.receipt {
+  background: var(--bg2);
+  border: 1px dashed var(--border2);
+  border-radius: var(--radius);
+  padding: 20px;
+  font-size: 13px;
+  font-family: monospace;
+}
+.receipt-header {
+  text-align: center; margin-bottom: 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800; color: var(--red);
+}
+.receipt-line {
+  display: flex; justify-content: space-between;
+  padding: 5px 0; border-bottom: 1px dashed var(--border);
+  color: var(--text2);
+}
+.receipt-total {
+  display: flex; justify-content: space-between;
+  padding: 12px 0 0; margin-top: 8px;
+  font-weight: 900; font-size: 16px; color: var(--white);
+  border-top: 1px solid var(--border2);
+}
+
+/* ===== MISC ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.gap-8 { gap: 8px; }
+.gap-10 { gap: 10px; }
+.flex-1 { flex: 1; }
+.text-red { color: var(--red); }
+.text-gray { color: var(--text3); }
+.font-bold { font-weight: 700; }
+.text-sm { font-size: 12px; }
+.text-right { text-align: right; }
+select.form-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
+
+.separator { height: 1px; background: var(--border); margin: 14px 0; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: var(--radius-full);
+  font-size: 11px; font-weight: 700;
+}
+.chip-red { background: var(--red); color: white; }
+
+/* ===== TOAST ===== */
+#toast {
+  position: fixed;
+  bottom: calc(var(--tab-h) + 12px);
+  left: 50%; transform: translateX(-50%) translateY(80px);
+  z-index: 9999;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  font-size: 14px; font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100vw - 40px);
+}
+
+/* ===== SECTION LABEL ===== */
+.section-label {
+  font-size: 11px; font-weight: 800; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin: 18px 0 10px;
+}
+
+/* ===== SELLER SELL LAYOUT ===== */
+.sell-layout { display: flex; flex-direction: column; gap: 12px; }
+
+/* ===== NO PRODUCT SELECTED ===== */
+.no-product {
+  text-align: center; padding: 24px;
+  color: var(--text3);
+}
+.no-product-icon { font-size: 36px; margin-bottom: 8px; opacity: 0.4; }
+
+/* ===== INFO CARD COMBO ===== */
+.info-block {
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+/* ===== MOBILE ADJUSTMENTS ===== */
+@media (max-width: 400px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .stat-value { font-size: 20px; }
+  .products-grid { grid-template-columns: 1fr 1fr; }
+  .page-title { font-size: 20px; }
+}
+@media (min-width: 600px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ===== STORAGE HINT ===== */
+.storage-hint { font-size: 12px; color: var(--text3); margin-top: 8px; text-align: center; }
+.storage-hint.ok { color: var(--green); }
+.storage-hint.warn { color: var(--red-light); }
+
+/* ===== TABS (inner) ===== */
+.inner-tabs {
+  display: flex; gap: 6px; margin-bottom: 16px;
+  overflow-x: auto; padding-bottom: 2px;
+}
+.inner-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+  color: var(--text3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.inner-tab.active {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+  box-shadow: var(--shadow-red);
+}
+
+/* ===== ADMIN SECTION TOGGLE ===== */
+.admin-tabs {
+  display: flex; gap: 6px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-logo">
+    <span class="logo-berry">🍓</span>
+    <div class="logo-name">Клубнич<span>ка</span></div>
+    <div class="logo-tagline">Система продаж</div>
+  </div>
+  <div class="login-card">
+    <div id="loginError" class="error-msg">Неверный логин или пароль</div>
+    <div class="form-group">
+      <label class="form-label">Логин</label>
+      <input class="form-input" id="loginUser" type="text" placeholder="Введите логин" autocomplete="username" autocapitalize="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Пароль</label>
+      <input class="form-input" id="loginPass" type="password" placeholder="Введите пароль" autocomplete="current-password">
+    </div>
+    <div class="remember-row">
+      <label class="remember-check">
+        <input type="checkbox" id="rememberPassword">
+        <span>Запомнить меня</span>
+      </label>
+    </div>
+    <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">Войти →</button>
+    <div id="storageModeHint" class="storage-hint">Локальное хранилище</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span class="berry">🍓</span>
+      Клубнич<span>ка</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <div class="user-av" id="avatarInitials">A</div>
+        <div class="user-info">
+          <div class="user-name-top" id="topbarName">Имя</div>
+          <div class="user-role-top" id="topbarRole">Роль</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Выйти</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="mainContent">
+
+    <!-- ====== ADMIN PANELS ====== -->
+
+    <!-- Admin Dashboard -->
+    <div class="panel" id="adminDashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Дашборд</div>
+          <div class="page-sub" id="dashDate"></div>
+        </div>
+      </div>
+      <div class="stats-grid" id="adminStats"></div>
+      <div class="section-label">Топ продавцов</div>
+      <div class="card"><div id="topSellersTable"></div></div>
+      <div class="section-label">Остатки</div>
+      <div class="card"><div id="stockOverview"></div></div>
+    </div>
+
+    <!-- Admin Products -->
+    <div class="panel" id="adminProducts">
+      <div class="page-header">
+        <div><div class="page-title">Товары</div><div class="page-sub">Управление каталогом</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openProductModal()" style="width:auto;flex-shrink:0">+ Добавить</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table id="productsTable">
+            <thead>
+              <tr><th>Название</th><th>Тип</th><th>Цена</th><th>Себест.</th><th>Наценка</th><th>Ед.</th><th></th></tr>
+            </thead>
+            <tbody id="productsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Sellers -->
+    <div class="panel" id="adminSellers">
+      <div class="page-header">
+        <div><div class="page-title">Продавцы</div><div class="page-sub">20 аккаунтов</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Логин</th><th>Имя</th><th>Продаж</th><th>Сумма</th><th></th></tr></thead>
+            <tbody id="sellersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Issue -->
+    <div class="panel" id="adminIssue">
+      <div class="page-header">
+        <div><div class="page-title">Выдача</div><div class="page-sub">Выдайте товар продавцу</div></div>
+      </div>
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Продавец</label>
+          <select class="form-input" id="issueSeller"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Товар</label>
+          <select class="form-input" id="issueProduct" onchange="onIssueProductChange()"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Выдать как</label>
+          <select class="form-input" id="issueMode" onchange="updateIssueInfo()">
+            <option value="вес">Весом</option>
+            <option value="штучно">Штучно</option>
+          </select>
+        </div>
+        <div id="issueInfo" style="margin-bottom:16px;display:none">
+          <div class="info-row"><span class="info-key">Режим</span><span class="info-val" id="issueType"></span></div>
+          <div class="info-row"><span class="info-key">Цена</span><span class="info-val" id="issuePrice"></span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Количество</label>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeIssueQty(-1)">−</button>
+            <input class="qty-input" type="number" id="issueQty" value="1" min="1" step="1">
+            <button class="qty-btn" onclick="changeIssueQty(1)">+</button>
+            <span class="qty-unit" id="issueUnit"></span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="doIssue()">📤 Выдать товар</button>
+      </div>
+      <div class="section-label">История выдачи</div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Время</th><th>Продавец</th><th>Товар</th><th>Режим</th><th>Кол-во</th></tr></thead>
+            <tbody id="issueHistoryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin All Sales -->
+    <div class="panel" id="adminSales">
+      <div class="page-header">
+        <div><div class="page-title">Продажи</div></div>
+        <select class="form-input" id="salesFilterSeller" style="width:auto;padding:10px 12px;font-size:13px" onchange="renderAdminSales()">
+          <option value="">Все</option>
+        </select>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Время</th><th>Продавец</th><th>Товар</th><th>Кол-во</th><th>Тип</th><th>Сумма</th></tr></thead>
+            <tbody id="adminSalesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Shift -->
+    <div class="panel" id="adminShift">
+      <div class="page-header">
+        <div><div class="page-title">Смена</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="renderAdminShift()">🔄 Обновить</button>
+      </div>
+      <div class="stats-grid" id="shiftStats"></div>
+      <div class="section-label">По продавцам</div>
+      <div class="card" style="padding:0;overflow:hidden"><div id="shiftSellerBreakdown"></div></div>
+      <div class="section-label">По товарам</div>
+      <div class="card" style="padding:0;overflow:hidden"><div id="shiftProductBreakdown"></div></div>
+      <div class="section-label">Остатки склада</div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Товар</th><th>Выдано</th><th>Продано</th><th>Остаток</th></tr></thead>
+            <tbody id="shiftStockTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin History -->
+    <div class="panel" id="adminHistory">
+      <div class="page-header">
+        <div><div class="page-title">История</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Детали</th></tr></thead>
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SELLER PANELS ====== -->
+
+    <!-- Seller Dashboard -->
+    <div class="panel" id="sellerDashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title" id="sellerWelcome">Добрый день!</div>
+          <div class="page-sub">Ваши показатели сегодня</div>
+        </div>
+      </div>
+      <div class="stats-grid" id="sellerStats"></div>
+      <div class="section-label">Последние продажи</div>
+      <div class="card" style="padding:0;overflow:hidden"><div id="sellerRecentSales"></div></div>
+    </div>
+
+    <!-- Seller Sell -->
+    <div class="panel" id="sellerSell">
+      <div class="page-header">
+        <div><div class="page-title">Продать</div><div class="page-sub">Выберите товар</div></div>
+      </div>
+      <div class="sell-layout">
+        <div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="productSearch" placeholder="Поиск товара..." oninput="renderSellerProducts()">
+          </div>
+          <div class="products-grid" id="sellerProducts"></div>
+        </div>
+        <div class="sale-form-card">
+          <div class="sale-form-header">
+            <div class="sfh-name" id="sfName">Выберите товар выше</div>
+            <div class="sfh-meta" id="sfMeta"></div>
+          </div>
+          <div class="sale-form-body">
+            <div id="noProductSelected" class="no-product">
+              <div class="no-product-icon">☝️</div>
+              Нажмите на товар чтобы выбрать
+            </div>
+            <div id="saleForm" style="display:none">
+              <div class="form-group">
+                <label class="form-label">Количество / Вес</label>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeSaleQty(-1)">−</button>
+                  <input class="qty-input" type="number" id="sfQty" value="1" min="0.1" step="0.1" oninput="calcSaleTotal()">
+                  <button class="qty-btn" onclick="changeSaleQty(1)">+</button>
+                  <span class="qty-unit" id="sfUnit"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Сумма (сом)</label>
+                <input class="form-input" type="number" id="sfTotal" oninput="sfTotalEdited=true" placeholder="Рассчитывается автоматически" style="font-size:18px;font-weight:700">
+              </div>
+              <div class="total-row">
+                <span>Итого</span>
+                <span id="sfTotalDisplay">0 сом</span>
+              </div>
+              <button class="btn btn-primary" onclick="doSale()" style="margin-top:14px">💰 Провести продажу</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seller My Sales -->
+    <div class="panel" id="sellerMySales">
+      <div class="page-header">
+        <div><div class="page-title">Мои продажи</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Время</th><th>Товар</th><th>Кол-во</th><th>Тип</th><th>Сумма</th></tr></thead>
+            <tbody id="myBalesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seller Stock -->
+    <div class="panel" id="sellerStock">
+      <div class="page-header">
+        <div><div class="page-title">Мой склад</div><div class="page-sub">Выданные товары</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Товар</th><th>Тип</th><th>Выдано</th><th>Продано</th><th>Остаток</th><th>Цена</th></tr></thead>
+            <tbody id="myStockTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seller Receipt -->
+    <div class="panel" id="sellerReceipt">
+      <div class="page-header">
+        <div><div class="page-title">Мой чек</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="renderSellerReceipt()">🔄</button>
+      </div>
+      <div class="receipt" id="myReceipt"></div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- Bottom tabs (admin) -->
+  <nav class="bottom-tabs" id="adminTabs" style="display:none">
+    <button class="tab-item active" data-panel="adminDashboard" onclick="showPanel('adminDashboard')">
+      <span class="tab-icon">📊</span>
+      <span>Дашборд</span>
+    </button>
+    <button class="tab-item" data-panel="adminProducts" onclick="showPanel('adminProducts')">
+      <span class="tab-icon">📦</span>
+      <span>Товары</span>
+    </button>
+    <button class="tab-item" data-panel="adminSellers" onclick="showPanel('adminSellers')">
+      <span class="tab-icon">👥</span>
+      <span>Продавцы</span>
+    </button>
+    <button class="tab-item" data-panel="adminIssue" onclick="showPanel('adminIssue')">
+      <span class="tab-icon">📤</span>
+      <span>Выдача</span>
+    </button>
+    <button class="tab-item" id="adminMoreBtn" onclick="toggleAdminMore()">
+      <span class="tab-icon">⋯</span>
+      <span>Ещё</span>
+    </button>
+  </nav>
+
+  <!-- Bottom tabs (seller) -->
+  <nav class="bottom-tabs" id="sellerTabs" style="display:none">
+    <button class="tab-item active" data-panel="sellerDashboard" onclick="showPanel('sellerDashboard')">
+      <span class="tab-icon">🏠</span>
+      <span>Главная</span>
+    </button>
+    <button class="tab-item" data-panel="sellerSell" onclick="showPanel('sellerSell')">
+      <span class="tab-icon">💰</span>
+      <span>Продать</span>
+    </button>
+    <button class="tab-item" data-panel="sellerMySales" onclick="showPanel('sellerMySales')">
+      <span class="tab-icon">🧾</span>
+      <span>Продажи</span>
+    </button>
+    <button class="tab-item" data-panel="sellerStock" onclick="showPanel('sellerStock')">
+      <span class="tab-icon">📦</span>
+      <span>Склад</span>
+    </button>
+    <button class="tab-item" data-panel="sellerReceipt" onclick="showPanel('sellerReceipt')">
+      <span class="tab-icon">🖨️</span>
+      <span>Чек</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Admin More Sheet -->
+<div class="modal-overlay" id="adminMoreSheet">
+  <div class="modal" style="border-radius:var(--radius-lg) var(--radius-lg) 0 0">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Ещё разделы</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-secondary" style="justify-content:flex-start;gap:12px;padding:16px" onclick="showPanel('adminSales');closeModal('adminMoreSheet')">
+        <span style="font-size:20px">🧾</span> Все продажи
+      </button>
+      <button class="btn btn-secondary" style="justify-content:flex-start;gap:12px;padding:16px" onclick="showPanel('adminShift');closeModal('adminMoreSheet')">
+        <span style="font-size:20px">📋</span> Смена / Отчёт
+      </button>
+      <button class="btn btn-secondary" style="justify-content:flex-start;gap:12px;padding:16px" onclick="showPanel('adminHistory');closeModal('adminMoreSheet')">
+        <span style="font-size:20px">📜</span> История действий
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="productModalTitle">Добавить товар</div>
+    <div class="form-group">
+      <label class="form-label">Название товара</label>
+      <input class="form-input" id="pmName" placeholder="Напр. Клубника">
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Тип учёта</label>
+        <select class="form-input" id="pmType">
+          <option value="штучно">Штучно</option>
+          <option value="вес">По весу</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Единица</label>
+        <input class="form-input" id="pmUnit" placeholder="шт / кг / г">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Себестоимость (сом)</label>
+        <input class="form-input" type="number" id="pmCost" oninput="calcProductPrice()" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Наценка (%)</label>
+        <input class="form-input" type="number" id="pmMargin" oninput="calcProductPrice()" placeholder="0">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Цена продажи (сом)</label>
+      <input class="form-input" type="number" id="pmPrice" placeholder="Рассчитывается автоматически">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Комментарий</label>
+      <input class="form-input" id="pmComment" placeholder="...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('productModal')">Отмена</button>
+      <button class="btn btn-primary" style="width:auto" onclick="saveProduct()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rename Modal -->
+<div class="modal-overlay" id="renameModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Переименовать</div>
+    <div class="form-group">
+      <label class="form-label">Новое имя</label>
+      <input class="form-input" id="renameInput" placeholder="Имя продавца">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('renameModal')">Отмена</button>
+      <button class="btn btn-primary" style="width:auto" onclick="doRename()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ============================================================
+//  DATA STORE — Redis on Vercel, localStorage as fallback
+// ============================================================
+const STORE_KEY = 'klubnichka_db_v1';
+const AUTH_KEY  = 'klubnichka_saved_auth_v1';
+const DB_VERSION = 1;
+const API_URL = '/api/db';
+
+let storageBackend = 'loading';
+let saveQueue = Promise.resolve();
+let dbReady = Promise.resolve();
+
+function normalizeDB(data) {
+  const source = data && typeof data === 'object' ? data : {};
+  const users    = Array.isArray(source.users)    ? source.users    : [];
+  const products = Array.isArray(source.products) ? source.products : [];
+  const sales    = Array.isArray(source.sales)    ? source.sales    : [];
+  const maxProductId = products.reduce((m,p) => Math.max(m, Number(p?.id)||0), 0);
+  const maxSaleId    = sales.reduce((m,s)    => Math.max(m, Number(s?.id)||0), 0);
+  const now = Date.now();
+  return {
+    meta: {
+      version: DB_VERSION,
+      createdAt: Number(source.meta?.createdAt) || now,
+      updatedAt: Number(source.meta?.updatedAt) || now,
+    },
+    users,
+    products,
+    stock: source.stock && typeof source.stock === 'object' ? source.stock : {},
+    sales,
+    issueHistory: Array.isArray(source.issueHistory) ? source.issueHistory : [],
+    actionLog: Array.isArray(source.actionLog) ? source.actionLog : [],
+    nextProductId: Number(source.nextProductId) > 0 ? Number(source.nextProductId) : maxProductId + 1,
+    nextSaleId: Number(source.nextSaleId) > 0 ? Number(source.nextSaleId) : maxSaleId + 1,
+  };
+}
+
+function cloneDB(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function updateStorageHint() {
+  const el = document.getElementById('storageModeHint');
+  if (!el) return;
+  if (storageBackend === 'redis') {
+    el.textContent = '💾 Redis · Vercel';
+    el.className = 'storage-hint ok';
+    return;
+  }
+  if (storageBackend === 'local') {
+    el.textContent = '⚠️ Локальный резерв';
+    el.className = 'storage-hint warn';
+    return;
+  }
+  el.textContent = '⏳ Подключение к Redis...';
+  el.className = 'storage-hint';
+}
+
+async function hydrateStore() {
+  storageBackend = 'loading';
+  updateStorageHint();
+
+  try {
+    const response = await fetch(API_URL, { cache: 'no-store' });
+    const payload = await response.json().catch(() => null);
+    if (response.ok && payload && payload.db) {
+      db = normalizeDB(payload.db);
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      storageBackend = 'redis';
+      updateStorageHint();
+      return db;
+    }
+  } catch (err) {
+    // silent fallback
+  }
+
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      db = normalizeDB(JSON.parse(raw));
+      storageBackend = 'local';
+      updateStorageHint();
+      return db;
+    }
+  } catch (err) {
+    // silent fallback
+  }
+
+  db = normalizeDB(initDB());
+  storageBackend = 'local';
+  updateStorageHint();
+  saveStore();
+  return db;
+}
+
+function saveStore() {
+  db.meta.version = DB_VERSION;
+  db.meta.updatedAt = Date.now();
+  const snapshot = cloneDB(db);
+
+  saveQueue = saveQueue.then(async () => {
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ db: snapshot }),
+      });
+      if (!response.ok) throw new Error('Redis save failed');
+      storageBackend = 'redis';
+      localStorage.setItem(STORE_KEY, JSON.stringify(snapshot));
+    } catch (err) {
+      storageBackend = 'local';
+      localStorage.setItem(STORE_KEY, JSON.stringify(snapshot));
+    } finally {
+      updateStorageHint();
+    }
+  });
+
+  return saveQueue;
+}
+
+function loadSavedAuth() {
+  try {
+    const raw = localStorage.getItem(AUTH_KEY);
+    if (!raw) return { remember: false, login: '', pass: '' };
+    const p = JSON.parse(raw);
+    return { remember: Boolean(p.remember), login: p.login || '', pass: p.pass || '' };
+  } catch (e) {
+    return { remember: false, login: '', pass: '' };
+  }
+}
+
+function saveSavedAuth(login, pass, remember) {
+  if (!remember) { localStorage.removeItem(AUTH_KEY); return; }
+  localStorage.setItem(AUTH_KEY, JSON.stringify({ remember: true, login, pass }));
+}
+
+function applySavedAuth() {
+  const s = loadSavedAuth();
+  document.getElementById('loginUser').value = s.login;
+  document.getElementById('loginPass').value = s.pass;
+  document.getElementById('rememberPassword').checked = s.remember;
+}
+
+// ============================================================
+//  INITIAL DATA
+// ============================================================
+function initDB() {
+  const admins = [
+    { login:'admin1', pass:'admin123', role:'admin', name:'Администратор 1' },
+    { login:'admin2', pass:'admin456', role:'admin', name:'Администратор 2' },
+    { login:'admin3', pass:'admin789', role:'admin', name:'Администратор 3' },
+  ];
+  const sellers = Array.from({length:20}, (_,i) => ({
+    login:`seller${i+1}`, pass:`pass${i+1}`, role:'seller', name:`Продавец ${i+1}`
+  }));
+  return {
+    meta: { version: DB_VERSION, createdAt: Date.now(), updatedAt: Date.now() },
+    users: [...admins, ...sellers],
+    products: [
+      { id:1, name:'Клубника свежая', type:'вес',     unit:'кг',  cost:800, margin:50,  price:1200, comment:'' },
+      { id:2, name:'Варенье',         type:'штучно',  unit:'шт',  cost:350, margin:100, price:700,  comment:'Домашнее' },
+      { id:3, name:'Джем клубничный', type:'штучно',  unit:'шт',  cost:200, margin:75,  price:350,  comment:'' },
+    ],
+    stock: {},
+    sales: [],
+    issueHistory: [],
+    actionLog: [],
+    nextProductId: 4,
+    nextSaleId: 1,
+  };
+}
+
+let db = initDB();
+dbReady = hydrateStore();
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentUser = null;
+let selectedProductId = null;
+let sfTotalEdited = false;
+let editingProductId = null;
+let renamingLogin = null;
+
+// ============================================================
+//  AUTH
+// ============================================================
+async function doLogin() {
+  await dbReady.catch(() => {});
+  const login  = document.getElementById('loginUser').value.trim();
+  const pass   = document.getElementById('loginPass').value.trim();
+  const remember = document.getElementById('rememberPassword').checked;
+  const user = db.users.find(u => u.login === login && u.pass === pass);
+  if (!user) {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginPass').focus();
+    return;
+  }
+  currentUser = user;
+  saveSavedAuth(login, pass, remember);
+  document.getElementById('loginError').style.display = 'none';
+  startApp();
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('loginScreen').style.display = 'flex';
+  applySavedAuth();
+}
+
+document.getElementById('loginPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+document.getElementById('loginUser').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('loginPass').focus(); });
+
+// ============================================================
+//  APP START
+// ============================================================
+function startApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').classList.add('active');
+  document.getElementById('topbarName').textContent = currentUser.name;
+  document.getElementById('topbarRole').textContent = currentUser.role === 'admin' ? 'Администратор' : 'Продавец';
+  document.getElementById('avatarInitials').textContent = currentUser.name[0].toUpperCase();
+
+  document.getElementById('adminTabs').style.display  = currentUser.role === 'admin'  ? 'flex' : 'none';
+  document.getElementById('sellerTabs').style.display = currentUser.role === 'seller' ? 'flex' : 'none';
+
+  if (currentUser.role === 'admin') {
+    showPanel('adminDashboard');
+  } else {
+    document.getElementById('sellerWelcome').textContent = `Добрый день, ${currentUser.name}!`;
+    showPanel('sellerDashboard');
+  }
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`.tab-item[data-panel="${id}"]`)?.classList.add('active');
+  document.getElementById('mainContent').scrollTop = 0;
+
+  const renders = {
+    adminDashboard: renderAdminDashboard,
+    adminProducts:  renderProductsTable,
+    adminSellers:   renderSellersTable,
+    adminIssue:     renderIssuePanel,
+    adminSales:     renderAdminSales,
+    adminShift:     renderAdminShift,
+    adminHistory:   renderHistory,
+    sellerDashboard: renderSellerDashboard,
+    sellerSell:     renderSellerSell,
+    sellerMySales:  renderMySales,
+    sellerStock:    renderMyStock,
+    sellerReceipt:  renderSellerReceipt,
+  };
+  if (renders[id]) renders[id]();
+}
+
+function toggleAdminMore() {
+  document.getElementById('adminMoreSheet').classList.add('active');
+}
+
+// ============================================================
+//  TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  t.style.opacity = '1';
+  setTimeout(() => { t.style.transform = 'translateX(-50%) translateY(80px)'; t.style.opacity = '0'; }, 2500);
+}
+
+// ============================================================
+//  HELPERS
+// ============================================================
+function fmt(n) { return Number(n).toLocaleString('ru-RU'); }
+function fmtTime(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString('ru-RU', {day:'2-digit',month:'2-digit'}) + ' ' +
+         d.toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'});
+}
+function today() { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+function openModal(id)  { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function logAction(action, details) {
+  db.actionLog.unshift({ time:Date.now(), user:currentUser?.name||'?', action, details });
+  if (db.actionLog.length > 500) db.actionLog.length = 500;
+  saveStore();
+}
+
+// ============================================================
+//  ADMIN DASHBOARD
+// ============================================================
+function renderAdminDashboard() {
+  const todaySales = db.sales.filter(s => s.time >= today());
+  const totalRev   = todaySales.reduce((a,s) => a + s.total, 0);
+  const totalProfit = todaySales.reduce((a,s) => {
+    const p = db.products.find(x=>x.id===s.productId);
+    return a + (p ? (s.total - p.cost * s.qty) : 0);
+  }, 0);
+
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('ru-RU',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="stat-card red-card">
+      <div class="stat-label">Выручка сегодня</div>
+      <div class="stat-value">${fmt(totalRev)}</div>
+      <div class="stat-unit">сом</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Прибыль</div>
+      <div class="stat-value">${fmt(Math.round(totalProfit))}</div>
+      <div class="stat-unit">сом</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Продаж</div>
+      <div class="stat-value">${todaySales.length}</div>
+      <div class="stat-unit">операций</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Товаров</div>
+      <div class="stat-value">${db.products.length}</div>
+      <div class="stat-unit">позиций</div>
+    </div>
+  `;
+
+  const sellerSales = {};
+  todaySales.forEach(s => {
+    if (!sellerSales[s.sellerLogin]) sellerSales[s.sellerLogin] = { name:s.sellerName, total:0, count:0 };
+    sellerSales[s.sellerLogin].total += s.total;
+    sellerSales[s.sellerLogin].count++;
+  });
+  const sorted = Object.values(sellerSales).sort((a,b)=>b.total-a.total).slice(0,5);
+  document.getElementById('topSellersTable').innerHTML = sorted.length
+    ? `<table><thead><tr><th>Продавец</th><th>Продаж</th><th>Сумма</th></tr></thead>
+       <tbody>${sorted.map(s=>`<tr><td>${s.name}</td><td>${s.count}</td><td class="text-red font-bold">${fmt(s.total)} сом</td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-text">Продаж нет</div></div>';
+
+  const agg = {};
+  Object.entries(db.stock).forEach(([,items]) => {
+    Object.entries(items).forEach(([pid,s]) => {
+      const p = db.products.find(x=>x.id===Number(pid));
+      if (!p) return;
+      const rem = s.issued - s.sold;
+      if (rem > 0) { if (!agg[p.name]) agg[p.name]={unit:p.unit,rem:0}; agg[p.name].rem+=rem; }
+    });
+  });
+  document.getElementById('stockOverview').innerHTML = Object.keys(agg).length
+    ? `<table><thead><tr><th>Товар</th><th>Остаток</th></tr></thead>
+       <tbody>${Object.entries(agg).map(([name,v])=>`<tr><td>${name}</td><td class="font-bold">${v.rem} ${v.unit}</td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">Нет остатков</div></div>';
+}
+
+// ============================================================
+//  ADMIN PRODUCTS
+// ============================================================
+function renderProductsTable() {
+  const tbody = document.getElementById('productsTbody');
+  if (!db.products.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:32px">Нет товаров</td></tr>'; return; }
+  tbody.innerHTML = db.products.map(p => `
+    <tr>
+      <td><strong style="color:var(--text)">${p.name}</strong>${p.comment?`<br><span style="font-size:11px;color:var(--text3)">${p.comment}</span>`:''}</td>
+      <td><span class="badge badge-${p.type==='вес'?'red':'gray'}">${p.type}</span></td>
+      <td class="text-red font-bold">${fmt(p.price)}</td>
+      <td>${fmt(p.cost)}</td>
+      <td>${p.margin}%</td>
+      <td>${p.unit}</td>
+      <td>
+        <div class="flex gap-8">
+          <button class="btn btn-secondary btn-sm btn-icon" onclick="openProductModal(${p.id})">✏️</button>
+          <button class="btn btn-danger btn-sm btn-icon" onclick="deleteProduct(${p.id})">🗑️</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openProductModal(id) {
+  editingProductId = id || null;
+  document.getElementById('productModalTitle').textContent = id ? 'Редактировать' : 'Добавить товар';
+  if (id) {
+    const p = db.products.find(x=>x.id===id);
+    document.getElementById('pmName').value = p.name;
+    document.getElementById('pmType').value = p.type;
+    document.getElementById('pmUnit').value = p.unit;
+    document.getElementById('pmCost').value = p.cost;
+    document.getElementById('pmMargin').value = p.margin;
+    document.getElementById('pmPrice').value = p.price;
+    document.getElementById('pmComment').value = p.comment;
+  } else {
+    ['pmName','pmUnit','pmComment'].forEach(i=>document.getElementById(i).value='');
+    ['pmCost','pmMargin','pmPrice'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('pmType').value = 'штучно';
+  }
+  openModal('productModal');
+}
+
+function calcProductPrice() {
+  const cost   = parseFloat(document.getElementById('pmCost').value)   || 0;
+  const margin = parseFloat(document.getElementById('pmMargin').value) || 0;
+  document.getElementById('pmPrice').value = Math.round(cost * (1 + margin/100));
+}
+
+function saveProduct() {
+  const name   = document.getElementById('pmName').value.trim();
+  const type   = document.getElementById('pmType').value;
+  const unit   = document.getElementById('pmUnit').value.trim();
+  const cost   = parseFloat(document.getElementById('pmCost').value);
+  const margin = parseFloat(document.getElementById('pmMargin').value) || 0;
+  const price  = parseFloat(document.getElementById('pmPrice').value);
+  if (!name || !unit || isNaN(cost) || isNaN(price)) { alert('Заполните все поля!'); return; }
+  const comment = document.getElementById('pmComment').value.trim();
+  if (editingProductId) {
+    const p = db.products.find(x=>x.id===editingProductId);
+    Object.assign(p, {name,type,unit,cost,margin,price,comment});
+    logAction('Изменён товар', name); showToast('✅ Товар обновлён');
+  } else {
+    db.products.push({id:db.nextProductId++,name,type,unit,cost,margin,price,comment});
+    logAction('Добавлен товар', name); showToast('✅ Товар добавлен');
+  }
+  saveStore(); closeModal('productModal'); renderProductsTable();
+}
+
+function deleteProduct(id) {
+  if (!confirm('Удалить товар?')) return;
+  const p = db.products.find(x=>x.id===id);
+  db.products = db.products.filter(x=>x.id!==id);
+  logAction('Удалён товар', p.name); saveStore(); renderProductsTable(); showToast('🗑️ Удалено');
+}
+
+// ============================================================
+//  ADMIN SELLERS
+// ============================================================
+function renderSellersTable() {
+  const sellers = db.users.filter(u=>u.role==='seller');
+  document.getElementById('sellersTbody').innerHTML = sellers.map(s => {
+    const sales = db.sales.filter(x=>x.sellerLogin===s.login);
+    const total = sales.reduce((a,x)=>a+x.total,0);
+    return `<tr>
+      <td><code style="font-size:12px;background:var(--surface2);padding:2px 6px;border-radius:4px;color:var(--text2)">${s.login}</code></td>
+      <td><strong style="color:var(--text)">${s.name}</strong></td>
+      <td>${sales.length}</td>
+      <td class="text-red font-bold">${fmt(total)}</td>
+      <td><button class="btn btn-secondary btn-sm" onclick="openRename('${s.login}')">✏️</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function openRename(login) {
+  renamingLogin = login;
+  const u = db.users.find(x=>x.login===login);
+  document.getElementById('renameInput').value = u.name;
+  openModal('renameModal');
+}
+function doRename() {
+  const newName = document.getElementById('renameInput').value.trim();
+  if (!newName) return;
+  const u = db.users.find(x=>x.login===renamingLogin);
+  const old = u.name;
+  u.name = newName;
+  db.sales.forEach(s=>{ if(s.sellerLogin===renamingLogin) s.sellerName=newName; });
+  logAction('Переименован', `${old} → ${newName}`);
+  saveStore(); closeModal('renameModal'); renderSellersTable(); showToast('✅ Имя обновлено');
+}
+
+// ============================================================
+//  ADMIN ISSUE
+// ============================================================
+function renderIssuePanel() {
+  const sellerSel  = document.getElementById('issueSeller');
+  const productSel = document.getElementById('issueProduct');
+  const sellers = db.users.filter(u=>u.role==='seller');
+  sellerSel.innerHTML  = sellers.map(s=>`<option value="${s.login}">${s.name} (${s.login})</option>`).join('');
+  productSel.innerHTML = db.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  onIssueProductChange();
+  renderIssueHistory();
+}
+
+function getIssueMode() { return document.getElementById('issueMode').value === 'вес' ? 'вес' : 'штучно'; }
+
+function formatQtyByMode(qty, mode) {
+  const n = Number(qty)||0;
+  if (mode==='вес') return n.toLocaleString('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:2});
+  return String(Math.round(n));
+}
+
+function onIssueProductChange() {
+  const pid = Number(document.getElementById('issueProduct').value);
+  const p = db.products.find(x=>x.id===pid);
+  if (p) document.getElementById('issueMode').value = p.type==='вес' ? 'вес' : 'штучно';
+  updateIssueInfo();
+}
+
+function updateIssueInfo() {
+  const pid  = Number(document.getElementById('issueProduct').value);
+  const p    = db.products.find(x=>x.id===pid);
+  if (!p) { document.getElementById('issueInfo').style.display='none'; return; }
+  const mode = getIssueMode();
+  const qtyInput = document.getElementById('issueQty');
+  const isWeight = mode==='вес';
+  qtyInput.min = isWeight ? '0.1' : '1';
+  qtyInput.step = isWeight ? '0.1' : '1';
+  const raw = parseFloat(qtyInput.value);
+  const safe = Number.isFinite(raw) && raw>0 ? raw : 1;
+  qtyInput.value = isWeight ? Math.max(0.1,safe).toFixed(1) : String(Math.max(1,Math.round(safe)));
+  document.getElementById('issueInfo').style.display = '';
+  document.getElementById('issueType').textContent  = mode==='вес' ? 'Весом' : 'Штучно';
+  document.getElementById('issuePrice').textContent = fmt(p.price)+' сом/'+p.unit;
+  document.getElementById('issueUnit').textContent  = p.unit;
+}
+
+function changeIssueQty(d) {
+  const inp  = document.getElementById('issueQty');
+  const mode = getIssueMode();
+  const step = mode==='вес' ? 0.1 : 1;
+  let next = (parseFloat(inp.value)||0) + d*step;
+  if (mode==='штучно') next = Math.round(next);
+  inp.value = mode==='вес' ? Math.max(step,next).toFixed(1) : String(Math.max(1,next));
+}
+
+function doIssue() {
+  const sellerLogin = document.getElementById('issueSeller').value;
+  const pid  = Number(document.getElementById('issueProduct').value);
+  const mode = getIssueMode();
+  const qtyRaw = parseFloat(document.getElementById('issueQty').value);
+  if (!sellerLogin || !pid || !Number.isFinite(qtyRaw) || qtyRaw<=0) { alert('Заполните все поля'); return; }
+  const qty = mode==='вес' ? Number(qtyRaw.toFixed(2)) : Math.round(qtyRaw);
+  if (mode==='штучно' && !Number.isInteger(qtyRaw)) { alert('Для штучной выдачи укажите целое число'); return; }
+
+  if (!db.stock[sellerLogin]) db.stock[sellerLogin] = {};
+  if (!db.stock[sellerLogin][pid]) db.stock[sellerLogin][pid] = {issued:0, sold:0};
+  db.stock[sellerLogin][pid].issued += qty;
+
+  const seller  = db.users.find(u=>u.login===sellerLogin);
+  const product = db.products.find(p=>p.id===pid);
+  db.issueHistory.unshift({time:Date.now(), sellerLogin, sellerName:seller.name, productId:pid, productName:product.name, qty, unit:product.unit, issueMode:mode});
+  logAction('Выдан товар', `${product.name} × ${formatQtyByMode(qty,mode)} ${product.unit} → ${seller.name}`);
+  saveStore(); renderIssueHistory();
+  showToast(`✅ ${product.name} × ${formatQtyByMode(qty,mode)} ${product.unit}`);
+}
+
+function renderIssueHistory() {
+  const tbody = document.getElementById('issueHistoryTbody');
+  const hist  = db.issueHistory.slice(0,30);
+  if (!hist.length) { tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:20px">Нет выдач</td></tr>'; return; }
+  tbody.innerHTML = hist.map(h => {
+    const mode = h.issueMode || (String(h.unit).toLowerCase().includes('кг')?'вес':'штучно');
+    return `<tr>
+      <td>${fmtTime(h.time)}</td>
+      <td>${h.sellerName}</td>
+      <td>${h.productName}</td>
+      <td><span class="badge badge-${mode==='вес'?'red':'gray'}">${mode}</span></td>
+      <td class="font-bold">${formatQtyByMode(h.qty,mode)} ${h.unit}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================
+//  ADMIN SALES
+// ============================================================
+function renderAdminSales() {
+  const filterSel = document.getElementById('salesFilterSeller');
+  const sellers   = db.users.filter(u=>u.role==='seller');
+  const curVal    = filterSel.value;
+  filterSel.innerHTML = '<option value="">Все</option>' + sellers.map(s=>`<option value="${s.login}">${s.name}</option>`).join('');
+  filterSel.value = curVal;
+
+  let sales = [...db.sales].reverse();
+  if (filterSel.value) sales = sales.filter(s=>s.sellerLogin===filterSel.value);
+
+  const tbody = document.getElementById('adminSalesTbody');
+  if (!sales.length) { tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:32px">Нет продаж</td></tr>'; return; }
+  tbody.innerHTML = sales.map(s=>`<tr>
+    <td>${fmtTime(s.time)}</td>
+    <td>${s.sellerName}</td>
+    <td>${s.productName}</td>
+    <td>${s.qty} ${s.unit}</td>
+    <td><span class="badge badge-${s.type==='вес'?'red':'gray'}">${s.type}</span></td>
+    <td class="text-red font-bold">${fmt(s.total)}</td>
+  </tr>`).join('');
+}
+
+// ============================================================
+//  ADMIN SHIFT
+// ============================================================
+function renderAdminShift() {
+  const allSales   = db.sales;
+  const todaySales = allSales.filter(s=>s.time>=today());
+  const totalRev   = todaySales.reduce((a,s)=>a+s.total,0);
+  const totalProfit = todaySales.reduce((a,s)=>{
+    const p=db.products.find(x=>x.id===s.productId);
+    return a+(p?(s.total-p.cost*s.qty):0);
+  },0);
+
+  document.getElementById('shiftStats').innerHTML = `
+    <div class="stat-card red-card">
+      <div class="stat-label">Выручка</div>
+      <div class="stat-value">${fmt(totalRev)}</div>
+      <div class="stat-unit">сом</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Прибыль</div>
+      <div class="stat-value">${fmt(Math.round(totalProfit))}</div>
+      <div class="stat-unit">сом</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Продаж</div>
+      <div class="stat-value">${todaySales.length}</div>
+      <div class="stat-unit">шт</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Всего истории</div>
+      <div class="stat-value">${allSales.length}</div>
+      <div class="stat-unit">шт</div>
+    </div>
+  `;
+
+  const perSeller = {};
+  todaySales.forEach(s=>{
+    if(!perSeller[s.sellerLogin]) perSeller[s.sellerLogin]={name:s.sellerName,total:0,count:0};
+    perSeller[s.sellerLogin].total+=s.total; perSeller[s.sellerLogin].count++;
+  });
+  document.getElementById('shiftSellerBreakdown').innerHTML = Object.values(perSeller).length
+    ? `<table><thead><tr><th>Продавец</th><th>Продаж</th><th>Сумма</th></tr></thead><tbody>
+       ${Object.values(perSeller).map(x=>`<tr><td>${x.name}</td><td>${x.count}</td><td class="text-red font-bold">${fmt(x.total)}</td></tr>`).join('')}
+       </tbody></table>`
+    : '<div class="text-gray text-sm" style="padding:16px">Нет данных</div>';
+
+  const perProduct = {};
+  todaySales.forEach(s=>{
+    if(!perProduct[s.productId]) perProduct[s.productId]={name:s.productName,qty:0,total:0,unit:s.unit};
+    perProduct[s.productId].qty+=s.qty; perProduct[s.productId].total+=s.total;
+  });
+  document.getElementById('shiftProductBreakdown').innerHTML = Object.values(perProduct).length
+    ? `<table><thead><tr><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr></thead><tbody>
+       ${Object.values(perProduct).map(x=>`<tr><td>${x.name}</td><td>${x.qty} ${x.unit}</td><td class="text-red font-bold">${fmt(x.total)}</td></tr>`).join('')}
+       </tbody></table>`
+    : '<div class="text-gray text-sm" style="padding:16px">Нет данных</div>';
+
+  const aggStock = {};
+  Object.entries(db.stock).forEach(([,items])=>{
+    Object.entries(items).forEach(([pid,s])=>{
+      const p=db.products.find(x=>x.id===Number(pid)); if(!p) return;
+      if(!aggStock[p.name]) aggStock[p.name]={unit:p.unit,issued:0,sold:0,rem:0};
+      aggStock[p.name].issued+=s.issued; aggStock[p.name].sold+=s.sold; aggStock[p.name].rem+=(s.issued-s.sold);
+    });
+  });
+  document.getElementById('shiftStockTbody').innerHTML = Object.entries(aggStock).map(([name,v])=>`<tr>
+    <td>${name}</td><td>${v.issued} ${v.unit}</td><td>${v.sold} ${v.unit}</td>
+    <td class="${v.rem>0?'text-red font-bold':'text-gray'}">${v.rem} ${v.unit}</td>
+  </tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">Нет данных</td></tr>';
+}
+
+// ============================================================
+//  ADMIN HISTORY
+// ============================================================
+function renderHistory() {
+  const tbody = document.getElementById('historyTbody');
+  if (!db.actionLog.length) { tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:32px">История пуста</td></tr>'; return; }
+  tbody.innerHTML = db.actionLog.slice(0,100).map(l=>`<tr>
+    <td>${fmtTime(l.time)}</td>
+    <td>${l.user}</td>
+    <td class="font-bold" style="color:var(--text)">${l.action}</td>
+    <td class="text-gray text-sm">${l.details}</td>
+  </tr>`).join('');
+}
+
+// ============================================================
+//  SELLER DASHBOARD
+// ============================================================
+function renderSellerDashboard() {
+  const login    = currentUser.login;
+  const mySales  = db.sales.filter(s=>s.sellerLogin===login && s.time>=today());
+  const total    = mySales.reduce((a,s)=>a+s.total,0);
+  document.getElementById('sellerStats').innerHTML = `
+    <div class="stat-card red-card">
+      <div class="stat-label">Продажи сегодня</div>
+      <div class="stat-value">${fmt(total)}</div>
+      <div class="stat-unit">сом</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Операций</div>
+      <div class="stat-value">${mySales.length}</div>
+      <div class="stat-unit">продаж</div>
+    </div>
+  `;
+  const recent = [...db.sales].filter(s=>s.sellerLogin===login).reverse().slice(0,5);
+  document.getElementById('sellerRecentSales').innerHTML = recent.length
+    ? `<table><thead><tr><th>Время</th><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr></thead>
+       <tbody>${recent.map(s=>`<tr>
+         <td>${fmtTime(s.time)}</td><td>${s.productName}</td>
+         <td>${s.qty} ${s.unit}</td><td class="text-red font-bold">${fmt(s.total)}</td>
+       </tr>`).join('')}</tbody></table>`
+    : '<div class="empty-state"><div class="empty-icon">🧾</div><div class="empty-text">Продаж нет</div></div>';
+}
+
+// ============================================================
+//  SELLER SELL
+// ============================================================
+function renderSellerSell() {
+  selectedProductId = null;
+  document.getElementById('sfName').textContent = 'Выберите товар выше';
+  document.getElementById('sfMeta').textContent = '';
+  document.getElementById('noProductSelected').style.display = '';
+  document.getElementById('saleForm').style.display = 'none';
+  renderSellerProducts();
+}
+
+function renderSellerProducts() {
+  const login   = currentUser.login;
+  const q       = (document.getElementById('productSearch').value||'').toLowerCase();
+  const stock   = db.stock[login]||{};
+  const available = Object.entries(stock)
+    .filter(([pid,s]) => (s.issued-s.sold)>0)
+    .map(([pid,s]) => {
+      const p = db.products.find(x=>x.id===Number(pid));
+      if (!p) return null;
+      return {...p, remaining: s.issued-s.sold};
+    }).filter(Boolean);
+
+  const filtered = q ? available.filter(p=>p.name.toLowerCase().includes(q)) : available;
+  const grid = document.getElementById('sellerProducts');
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1"><div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">Нет товаров${q?' по запросу':''}</div></div></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card${selectedProductId===p.id?' selected':''}" onclick="selectProduct(${p.id})" id="pc_${p.id}">
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">${fmt(p.price)}<span class="product-price-unit"> сом/${p.unit}</span></div>
+      <div class="product-stock">Остаток: ${p.remaining} ${p.unit}</div>
+      <span class="product-type-badge">${p.type}</span>
+    </div>
+  `).join('');
+}
+
+function selectProduct(id) {
+  selectedProductId = id;
+  sfTotalEdited = false;
+  const login   = currentUser.login;
+  const p       = db.products.find(x=>x.id===id);
+  const stock   = (db.stock[login]||{})[id]||{issued:0,sold:0};
+  const remaining = stock.issued - stock.sold;
+
+  document.getElementById('noProductSelected').style.display = 'none';
+  document.getElementById('saleForm').style.display = '';
+  document.getElementById('sfName').textContent = p.name;
+  document.getElementById('sfMeta').textContent = `Остаток: ${remaining} ${p.unit} · ${fmt(p.price)} сом/${p.unit}`;
+  document.getElementById('sfQty').value = '1';
+  document.getElementById('sfUnit').textContent = p.unit;
+  calcSaleTotal();
+
+  document.querySelectorAll('.product-card').forEach(c=>c.classList.remove('selected'));
+  const card = document.getElementById(`pc_${id}`);
+  if (card) card.classList.add('selected');
+}
+
+function changeSaleQty(d) {
+  const inp = document.getElementById('sfQty');
+  inp.value = Math.max(0.1, (parseFloat(inp.value)||0)+d).toFixed(1);
+  sfTotalEdited = false;
+  calcSaleTotal();
+}
+
+function calcSaleTotal() {
+  if (!selectedProductId) return;
+  const p   = db.products.find(x=>x.id===selectedProductId);
+  const qty = parseFloat(document.getElementById('sfQty').value)||0;
+  const total = Math.round(p.price * qty);
+  if (!sfTotalEdited) document.getElementById('sfTotal').value = total;
+  document.getElementById('sfTotalDisplay').textContent = fmt(parseFloat(document.getElementById('sfTotal').value)||0) + ' сом';
+}
+
+function doSale() {
+  if (!selectedProductId) { alert('Выберите товар'); return; }
+  const login = currentUser.login;
+  const p     = db.products.find(x=>x.id===selectedProductId);
+  const qty   = parseFloat(document.getElementById('sfQty').value)||0;
+  const total = parseFloat(document.getElementById('sfTotal').value)||0;
+
+  if (qty <= 0)   { alert('Укажите количество'); return; }
+  if (total <= 0) { alert('Укажите сумму');       return; }
+
+  const stock = (db.stock[login]||{})[selectedProductId];
+  if (!stock || (stock.issued-stock.sold) < qty) { alert('Недостаточно остатка!'); return; }
+
+  db.sales.push({
+    id: db.nextSaleId++,
+    time: Date.now(),
+    sellerLogin: login,
+    sellerName:  currentUser.name,
+    productId:   p.id,
+    productName: p.name,
+    qty, unit: p.unit, type: p.type, total
+  });
+  stock.sold += qty;
+  logAction('Продажа', `${p.name} × ${qty} ${p.unit} = ${fmt(total)} сом`);
+  saveStore();
+  showToast(`✅ ${p.name} — ${fmt(total)} сом`);
+  renderSellerProducts();
+  selectProduct(selectedProductId);
+  renderSellerDashboard();
+}
+
+// ============================================================
+//  SELLER MY SALES
+// ============================================================
+function renderMySales() {
+  const sales = [...db.sales].filter(s=>s.sellerLogin===currentUser.login).reverse();
+  const tbody = document.getElementById('myBalesTbody');
+  if (!sales.length) { tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:32px">Нет продаж</td></tr>'; return; }
+  tbody.innerHTML = sales.map(s=>`<tr>
+    <td>${fmtTime(s.time)}</td>
+    <td>${s.productName}</td>
+    <td>${s.qty} ${s.unit}</td>
+    <td><span class="badge badge-${s.type==='вес'?'red':'gray'}">${s.type}</span></td>
+    <td class="text-red font-bold">${fmt(s.total)}</td>
+  </tr>`).join('');
+}
+
+// ============================================================
+//  SELLER STOCK
+// ============================================================
+function renderMyStock() {
+  const login   = currentUser.login;
+  const stock   = db.stock[login]||{};
+  const tbody   = document.getElementById('myStockTbody');
+  const entries = Object.entries(stock);
+  if (!entries.length) { tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:32px">Вам не выдали товар</td></tr>'; return; }
+  tbody.innerHTML = entries.map(([pid,s])=>{
+    const p = db.products.find(x=>x.id===Number(pid));
+    if (!p) return '';
+    const rem = s.issued - s.sold;
+    return `<tr>
+      <td><strong style="color:var(--text)">${p.name}</strong></td>
+      <td><span class="badge badge-${p.type==='вес'?'red':'gray'}">${p.type}</span></td>
+      <td>${s.issued} ${p.unit}</td>
+      <td>${s.sold} ${p.unit}</td>
+      <td class="${rem>0?'text-red font-bold':'text-gray'}">${rem} ${p.unit}</td>
+      <td>${fmt(p.price)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================
+//  SELLER RECEIPT
+// ============================================================
+function renderSellerReceipt() {
+  const login      = currentUser.login;
+  const todaySales = db.sales.filter(s=>s.sellerLogin===login && s.time>=today());
+  const total      = todaySales.reduce((a,s)=>a+s.total,0);
+  const byProduct  = {};
+  todaySales.forEach(s=>{
+    if (!byProduct[s.productId]) byProduct[s.productId]={name:s.productName,qty:0,total:0,unit:s.unit};
+    byProduct[s.productId].qty   += s.qty;
+    byProduct[s.productId].total += s.total;
+  });
+  const now = new Date();
+  document.getElementById('myReceipt').innerHTML = `
+    <div class="receipt-header">🍓 Клубничка<br><span style="font-size:12px;color:var(--text3);font-family:'DM Sans'">${currentUser.name}</span></div>
+    <div style="text-align:center;font-size:11px;color:var(--text3);margin-bottom:14px">${now.toLocaleDateString('ru-RU')} ${now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div>
+    ${Object.values(byProduct).length
+      ? Object.values(byProduct).map(x=>`<div class="receipt-line"><span>${x.name} × ${x.qty} ${x.unit}</span><span class="font-bold">${fmt(x.total)} сом</span></div>`).join('')
+      : '<div style="text-align:center;color:var(--text3);padding:16px">Продаж сегодня нет</div>'}
+    <div class="receipt-total"><span>ИТОГО:</span><span>${fmt(total)} сом</span></div>
+    <div style="text-align:center;font-size:11px;color:var(--text3);margin-top:8px">${todaySales.length} операций</div>
+  `;
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+const loginBtn = document.getElementById('loginBtn');
+if (loginBtn) loginBtn.disabled = true;
+updateStorageHint();
+applySavedAuth();
+const loginInput = document.getElementById('loginUser');
+const passInput  = document.getElementById('loginPass');
+if (loginInput.value) passInput.focus(); else loginInput.focus();
+dbReady.finally(() => {
+  if (loginBtn) loginBtn.disabled = false;
+  updateStorageHint();
+});
+</script>
+</body>
+</html>
